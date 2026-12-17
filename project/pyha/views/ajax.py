@@ -243,7 +243,7 @@ def remove_collection_ajax(http_request):
             return HttpResponse(reverse('pyha:root'), status=310)
         collectionId = http_request.POST.get('collectionId')
         collection = Collection.objects.get(id=collectionId)
-        if(userRequest.status == StatusEnum.APPROVETERMS_WAIT and collection.status != -1):
+        if collection.request_id == userRequest.id and userRequest.status == StatusEnum.APPROVETERMS_WAIT and collection.status != -1:
             collection.status = -1
             collection.changedBy = changed_by_session_user(http_request)
             collection.save()
