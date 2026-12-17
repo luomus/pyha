@@ -272,13 +272,17 @@ def send_download_request(requestId):
         payload["apiKeyExpires"] = userRequest.apiKeyExpires if userRequest.apiKeyExpires is not None \
             else Request.THREE_MONTHS
 
-    response = requests.post(
-        settings.LAJIAPI_URL+"warehouse/private-query/downloadApproved",
-        data=payload,
-        headers=get_default_laji_api_headers(),
-        timeout=settings.SECRET_TIMEOUT_PERIOD
-    )
-    return response.ok
+    try:
+        response = requests.post(
+            settings.LAJIAPI_URL+"warehouse/private-query/downloadApproved",
+            data=payload,
+            headers=get_default_laji_api_headers(),
+            timeout=settings.SECRET_TIMEOUT_PERIOD
+        )
+        return response.ok
+    except requests.exceptions.RequestException:
+        return False
+
 
 def delete_collections_cache():
     caches['database'].delete('collection_update')
