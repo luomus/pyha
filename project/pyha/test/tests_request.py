@@ -165,7 +165,7 @@ class RequestTesting(BaseTestCase):
 
     def test_RequestLogEntry_accept(self):
         warehouse.store(JSON_MOCK6)
-        self.client.post(reverse('pyha:approve'), {'requestid': 2, 'checkb': ['sens', 'colcustomsec1']})
+        self.client.post(reverse('pyha:approve'), {'requestid': 2, 'checkbsens': 'sens', 'usage_selector': 'API_KEY'})
         logEntry = RequestLogEntry.requestLog.get(request=Request.objects.get(id=2), collection=None)
         self.assertEqual(logEntry.user, 'MA.309')
         self.assertEqual(logEntry.role, USER)
