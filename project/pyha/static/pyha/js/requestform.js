@@ -11,6 +11,12 @@ function setContext(_translations, _descriptionLength, _downloadTypes) {
 	downloadTypes = _downloadTypes;
 }
 
+function initsens() {
+	document.getElementById('checkbsens').checked = false;
+	document.getElementById('checkbsens').disabled = false;
+	acceptedsens = 0;
+}
+
 function checksens() {
 	const approvetext = translations["you_accepted_terms"];
 	const nonapprovetext = translations["you_have_not_accepted_terms"];
@@ -22,6 +28,7 @@ function checksens() {
 		acceptedsens = 1;
 	} else {
 		document.getElementById('statustextsens').textContent = nonapprovetext;
+		document.getElementById('checkbsens').disabled = false;
 		document.getElementById('to_step_summary').disabled = true;
 		acceptedsens = 0;
 	}

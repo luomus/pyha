@@ -46,14 +46,16 @@ def approve_terms(http_request):
         userRequest = Request.objects.get(id=requestId)
         if userRequest.status != 0:
             return HttpResponseRedirect(reverse('pyha:root'))
+        senschecked = http_request.POST.get('checkbsens')
+        if not senschecked:
+            return HttpResponseRedirect(reverse('pyha:root'))
         approve_terms_skip_official(http_request, userRequest, requestId)
     return HttpResponseRedirect(reverse('pyha:root'))
 
 
 def approve_terms_skip_official(http_request, userRequest, requestId):
-    senschecked = http_request.POST.get('checkbsens')
     collectionList = Collection.objects.filter(request=requestId, status__gte=0)
-    if senschecked and len(collectionList) > 0:
+    if len(collectionList) > 0:
         for c in collectionList:
             if c.status == 0:
                 c.status = 1

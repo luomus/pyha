@@ -113,4 +113,5 @@ $(document).ready(function() {
 	updateArgumentOtherPartiesFill();
 	contactsFilled();
 	argumentsFilled();
+	initsens();
 });
