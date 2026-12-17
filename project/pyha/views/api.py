@@ -12,7 +12,7 @@ from pyha.roles import CAT_HANDLER_COLL
 from pyha.database import count_unhandled_requests
 from pyha.view_utils import get_default_laji_api_headers
 from pyha.warehouse import store, fetch_pdf
-from pyha.login import basic_auth_required
+from pyha.login import basic_auth_required, logged_in
 from pyha.log_utils import changed_by
 
 
@@ -58,6 +58,9 @@ def new_count(http_request):
 
 
 def new_pdf(http_request):
+    if not logged_in(http_request):
+        return HttpResponse(status=401)
+
     if http_request.method == 'POST':
         pdf_response = fetch_pdf(http_request.POST.get('source'), http_request.POST.get('style'))
         if pdf_response:
