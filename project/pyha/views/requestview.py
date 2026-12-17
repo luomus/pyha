@@ -262,7 +262,7 @@ def information(http_request):
             return _process_auth_response(http_request, "pyha")
         requestId = http_request.POST.get('requestid', '?')
         target = http_request.POST.get('target', '?')
-        if not is_allowed_to_view(http_request, requestId):
+        if not is_request_owner(http_request, requestId):
             return HttpResponseRedirect(reverse('pyha:root'))
         userRequest = Request.objects.get(id=requestId)
         if(int(http_request.POST.get('information')) == 2):
